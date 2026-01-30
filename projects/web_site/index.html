@@ -1,0 +1,89 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechShop</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <div class="brand__logo">TechShop</div>
+        <div class="brand__tag">Смартфоны и компьютерная техника</div>
+      </div>
+
+      <div class="header__actions">
+        <label class="search">
+          <input id="searchInput" class="search__input" type="search" placeholder="Поиск: iPhone, ноутбук, монитор..." autocomplete="off" />
+        </label>
+
+        <button id="cartButton" class="btn btn--primary" type="button">
+          Корзина
+          <span id="cartCount" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="container hero">
+      <div class="hero__content">
+        <h1 class="hero__title">Техника, которая подходит под твой стиль</h1>
+        <p class="hero__subtitle">Выбери смартфон, ноутбук, монитор или аксессуары. Добавляй в корзину и оформляй заказ.</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section__head">
+        <h2 class="section__title">Категории</h2>
+        <div class="segmented" role="tablist" aria-label="Категории">
+          <button class="segmented__btn is-active" data-category="all" type="button">Все</button>
+          <button class="segmented__btn" data-category="phones" type="button">Смартфоны</button>
+          <button class="segmented__btn" data-category="laptops" type="button">Ноутбуки</button>
+          <button class="segmented__btn" data-category="monitors" type="button">Мониторы</button>
+          <button class="segmented__btn" data-category="pcs" type="button">ПК</button>
+          <button class="segmented__btn" data-category="accessories" type="button">Аксессуары</button>
+        </div>
+      </div>
+
+      <div id="categories" class="categories"></div>
+    </section>
+
+    <section class="container section">
+      <div class="section__head">
+        <h2 class="section__title">Ассортимент</h2>
+        <div class="section__meta">
+          <span id="resultsMeta">0 товаров</span>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close-drawer="true"></div>
+    <aside class="drawer__panel" aria-label="Корзина">
+      <div class="drawer__head">
+        <div class="drawer__title">Корзина</div>
+        <button class="btn btn--ghost" data-close-drawer="true" type="button">Закрыть</button>
+      </div>
+
+      <div id="cartItems" class="cart"></div>
+
+      <div class="drawer__footer">
+        <div class="total">
+          <div class="total__label">Итого</div>
+          <div id="cartTotal" class="total__value">0 ₸</div>
+        </div>
+        <button id="checkoutBtn" class="btn btn--primary btn--full" type="button">Оформить заказ</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

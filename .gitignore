@@ -1,0 +1,133 @@
+############################
+# 🔐 СЕКРЕТЫ И КЛЮЧИ
+############################
+
+# ENV файлы
+.env
+.env.*
+!.env.example
+
+# Ключи и токены (наименования)
+*secret*
+*secrets*
+*token*
+*tokens*
+*key*
+*keys*
+*apikey*
+*api_key*
+*auth*
+*credentials*
+*credential*
+*passwd*
+*password*
+*private*
+
+# JSON/YAML с ключами
+**/config/*.json
+**/config/*.yaml
+**/config/*.yml
+**/secrets/**
+**/credentials/**
+**/keys/**
+
+############################
+# 🐳 DOCKER
+############################
+
+# Volume данные
+**/data/
+**/data_test/
+**/postgres/data/
+**/mysql/data/
+**/pgadmin/data/
+**/.docker/
+**/.volumes/
+
+# Локальные docker override
+docker-compose.override.yml
+
+############################
+# 🔄 n8n
+############################
+
+# Runtime данные n8n
+**/.n8n/
+**/n8n/.n8n/
+**/n8n/data/
+
+# Экспортируемые workflow (оставляй вручную)
+# *.json  ← намеренно НЕ игнорим
+
+############################
+# 🐍 PYTHON
+############################
+
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+.env.venv
+pip-log.txt
+.pytest_cache/
+
+############################
+# 🟨 NODE / JS
+############################
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+############################
+# 🐘 PHP
+############################
+
+vendor/
+.phpunit.result.cache
+
+############################
+# 🖥 ОС И IDE
+############################
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+############################
+# 📦 BUILD / DIST
+############################
+
+dist/
+build/
+out/
+
+############################
+# 📄 ЛОГИ
+############################
+
+logs/
+*.log
+
+############################
+# 🧪 ВРЕМЕННЫЕ ФАЙЛЫ
+############################
+
+tmp/
+temp/
+.cache/

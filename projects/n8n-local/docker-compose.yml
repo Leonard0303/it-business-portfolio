@@ -1,0 +1,124 @@
+version: "3.8"
+
+services:
+
+  # -----------------------------
+  # n8n
+  # (SQLite — логика проекта)
+  # -----------------------------
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n-local
+    restart: unless-stopped
+
+    mem_limit: 4g
+
+    ports:
+      - "5678:5678"
+
+    environment:
+      DB_TYPE: sqlite
+
+      N8N_BASIC_AUTH_ACTIVE: "false"
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678
+      GENERIC_TIMEZONE: Europe/Moscow
+
+    volumes:
+      - ./data:/home/node/.n8n
+      - ./data_test:/home/node/data_test
+
+
+  # -----------------------------
+  # PostgreSQL + PGVector
+  # (входящие данные, RAG)
+  # -----------------------------
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: postgres-local
+    restart: unless-stopped
+
+    mem_limit: 3g
+
+    environment:
+      POSTGRES_DB: rag_data
+      POSTGRES_USER: rag_user
+      POSTGRES_PASSWORD: rag_password
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - ./postgres/data:/var/lib/postgresql/data
+
+
+  # -----------------------------
+  # pgAdmin
+  # (администрирование Postgres)
+  # -----------------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin-local
+    restart: unless-stopped
+
+    ports:
+      - "5050:80"
+
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.dev
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+
+    volumes:
+      - ./pgadmin/data:/var/lib/pgadmin
+
+    depends_on:
+      - postgres
+
+
+  # -----------------------------
+  # MySQL (СПИТ)
+  # -----------------------------
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-local
+    profiles: ["mysql"]
+    restart: unless-stopped
+
+    mem_limit: 3g
+
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: n8n_db
+      MYSQL_USER: n8n_user
+      MYSQL_PASSWORD: n8n_password
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+
+    command: --default-authentication-plugin=mysql_native_password
+
+
+  # -----------------------------
+  # phpMyAdmin (СПИТ)
+  # -----------------------------
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin-local
+    profiles: ["mysql"]
+    restart: unless-stopped
+
+    depends_on:
+      - mysql
+
+    ports:
+      - "8081:80"
+
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
